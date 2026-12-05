@@ -10,6 +10,7 @@
   --jade-deep: #2f9c75;    /* accent lines on dark */
   --jade-ink: #06140e;     /* text on jade */
   --violet: #a796ff;       /* restrained detail */
+  --error: #ff9b8f;        /* form errors, readable on ink */
 
   /* Type: system stacks only */
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;

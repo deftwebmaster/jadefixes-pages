@@ -1,0 +1,168 @@
+/* Inquiry section and form. */
+
+.inquiry__inner {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 60rem) {
+  .inquiry__inner {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: start;
+  }
+}
+
+.inquiry__lede {
+  margin-top: 0.75rem;
+  max-width: 36rem;
+  color: var(--paper-dim);
+}
+
+.inq {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+  max-width: 36rem;
+}
+
+.field { display: grid; gap: 0.4rem; }
+
+.field__label {
+  font-weight: 700;
+  font-size: var(--step-0);
+}
+
+.field__req,
+.field__opt {
+  font-weight: 400;
+  font-size: var(--step--1);
+  color: var(--paper-dim);
+}
+
+.field__hint {
+  font-size: var(--step--1);
+  color: var(--paper-dim);
+}
+
+.field__control {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #6b746f; /* 3:1+ against the field background */
+  border-radius: 10px;
+  background: var(--ink-2);
+  color: var(--paper);
+  font: inherit;
+  font-size: 1rem; /* 16px+ keeps iOS from zooming on focus */
+}
+
+.field__control::placeholder { color: #8f8a80; }
+
+textarea.field__control { resize: vertical; min-height: 7rem; }
+
+select.field__control {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%234fd1a1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  background-size: 1rem;
+}
+
+select.field__control optgroup,
+select.field__control option { background: var(--ink-2); color: var(--paper); }
+
+.field__control:hover { border-color: var(--jade-deep); }
+
+.field__control:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 2px;
+  border-color: var(--violet);
+}
+
+.field__control[aria-invalid="true"] { border-color: var(--error); }
+
+.field__error {
+  display: flex;
+  gap: 0.4rem;
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--error);
+}
+
+.field__error::before { content: "!"; font-family: var(--font-mono); }
+
+.inq__honeypot {
+  position: absolute !important;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.inq__submit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 0.25rem;
+}
+
+.inq__submit .btn { cursor: pointer; border: 0; font-family: inherit; }
+.inq__submit .btn:disabled { opacity: 0.65; cursor: progress; }
+
+.inq__promise {
+  font-size: var(--step--1);
+  color: var(--paper);
+}
+
+.inq__status {
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  border: 1px solid var(--ink-3);
+  background: var(--ink-2);
+  display: grid;
+  gap: 0.35rem;
+}
+
+.inq__status:focus { outline: none; }
+.inq__status:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+
+.inq__status-title { font-weight: 700; }
+
+.inq__status--sending { color: var(--paper-dim); }
+.inq__status--success { border-color: var(--jade-deep); border-left: 4px solid var(--jade); }
+.inq__status--success .inq__status-title { color: var(--jade); }
+.inq__status--error { border-color: var(--error); border-left: 4px solid var(--error); }
+.inq__status--error .inq__status-title { color: var(--error); }
+
+.inq__status-detail { font-size: var(--step--1); color: var(--paper-dim); }
+
+/* Email aside */
+.inquiry__aside {
+  padding: 1.5rem;
+  border: 1px solid var(--ink-3);
+  border-radius: var(--radius);
+  color: var(--paper-dim);
+}
+
+.inquiry__aside p + p { margin-top: 0.75rem; }
+
+.inquiry__aside {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.inquiry__fox { display: block; width: 64px; height: 64px; flex: none; }
+
+.inquiry__aside-title {
+  margin-bottom: 0.5rem;
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  color: var(--paper);
+}
+
+.inquiry__aside-note { font-size: var(--step--1); }

@@ -1,6 +1,9 @@
 /* Base: reset, typography, links, buttons, focus, utilities. */
 *, *::before, *::after { box-sizing: border-box; }
 
+/* Component display rules must never un-hide something marked hidden. */
+[hidden] { display: none !important; }
+
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
