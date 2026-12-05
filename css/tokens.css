@@ -1,0 +1,31 @@
+/* Design tokens: color, type, spacing. Change the look here. */
+:root {
+  /* Color */
+  --ink: #0e100f;          /* page background */
+  --ink-2: #161a18;        /* raised surface */
+  --ink-3: #1f2522;        /* borders on dark */
+  --paper: #f3eee4;        /* primary text, warm off-white */
+  --paper-dim: #bdb7ab;    /* secondary text */
+  --jade: #4fd1a1;         /* main accent */
+  --jade-deep: #2f9c75;    /* accent lines on dark */
+  --jade-ink: #06140e;     /* text on jade */
+  --violet: #a796ff;       /* restrained detail */
+
+  /* Type: system stacks only */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --step-3: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);
+  --step-price: clamp(4rem, 3rem + 5vw, 6rem);
+
+  /* Space */
+  --gutter: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
+  --section: clamp(4rem, 3rem + 5vw, 7.5rem);
+  --radius: 14px;
+  --maxw: 72rem;
+}
