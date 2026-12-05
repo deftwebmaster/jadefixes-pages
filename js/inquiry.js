@@ -1,5 +1,6 @@
 /* JadeFixes inquiry form.
-   - CTAs linking to #inquiry preselect a service (data-service="" resets to "I'm not sure").
+   - CTAs linking to #inquiry preselect a service (data-service="" resets to "I'm not sure";
+     data-keep-service leaves the current choice alone, used by the header "Contact Jade" button).
      Nothing else the visitor typed is touched.
    - Accessible validation: inline messages tied to fields, focus moves to the first problem.
    - Sends to Web3Forms with fetch; shows sending / success / error; blocks duplicate submits;
@@ -26,7 +27,7 @@
   /* ---------- Service preselect from CTAs ---------- */
   document.addEventListener("click", (event) => {
     const link = event.target.closest('a[href="#inquiry"]');
-    if (!link) return;
+    if (!link || link.hasAttribute("data-keep-service")) return; // e.g. header button: leave the choice alone
     const wanted = link.dataset.service || NOT_SURE;
     const exists = Array.from(select.options).some((o) => o.value === wanted);
     select.value = exists ? wanted : NOT_SURE;

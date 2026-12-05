@@ -58,7 +58,8 @@ reply-to), `message`, optional `name`, plus `subject` = `JadeFixes inquiry: <ser
 
 How CTAs drive it: every "Ask about…" link points to `#inquiry`. Links with `data-service="<name>"`
 preselect that service; links with `data-service=""` reset it to "I'm not sure". Typed values are never
-touched. The `data-service` value must match an `<option value>` in the form exactly.
+touched. The header "Contact Jade" button uses `data-keep-service`, so it jumps to the form without
+changing the selected service. The `data-service` value must match an `<option value>` in the form exactly.
 
 With JavaScript: inline accessible validation, "Sending…" state, one request at a time, success message
 (form clears), error message (everything typed is kept). Without JavaScript: native browser validation,
