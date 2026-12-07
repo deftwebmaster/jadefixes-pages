@@ -142,6 +142,9 @@ select.field__control option { background: var(--ink-2); color: var(--paper); }
 
 /* Email aside */
 .inquiry__aside {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
   padding: 1.5rem;
   border: 1px solid var(--ink-3);
   border-radius: var(--radius);
@@ -149,12 +152,6 @@ select.field__control option { background: var(--ink-2); color: var(--paper); }
 }
 
 .inquiry__aside p + p { margin-top: 0.75rem; }
-
-.inquiry__aside {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-}
 
 .inquiry__fox { display: block; width: 64px; height: 64px; flex: none; }
 

@@ -50,6 +50,7 @@
   font-size: 0.75rem;
   color: var(--paper-dim);
   letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 .header-link {
@@ -64,8 +65,6 @@
 }
 
 .header-link:hover { background: var(--jade); border-color: var(--jade); color: var(--jade-ink); }
-
-.brand__sub { white-space: nowrap; }
 
 /* Very narrow screens / heavy zoom: keep brand and link on one row. */
 @media (max-width: 23rem) {
@@ -103,8 +102,20 @@
 .hero { max-width: 52rem; }
 
 /* Hero illustration: after the CTAs on phones, beside the headline on desktop. */
-.hero-art { margin: 0; justify-self: center; width: min(100%, 26rem); }
-.hero-art img { display: block; width: 100%; height: auto; }
+.hero-art { position: relative; margin: 0; justify-self: center; width: min(100%, 26rem); }
+.hero-art img { position: relative; display: block; width: 100%; height: auto; }
+
+/* Soft jade + violet glow behind Jade, echoing her colors. Decorative only. */
+.hero-art::before {
+  content: "";
+  position: absolute;
+  inset: 5% 0 0;
+  background:
+    radial-gradient(closest-side at 62% 45%, rgb(167 150 255 / 0.3), transparent),
+    radial-gradient(closest-side at 40% 65%, rgb(79 209 161 / 0.24), transparent);
+  filter: blur(24px);
+  pointer-events: none;
+}
 
 /* From ~576px up, the illustration sits beside the headline instead of below it. */
 @media (min-width: 36rem) {
@@ -282,8 +293,6 @@
 
 .fix__copy { margin: 0.75rem 0 1.25rem; color: var(--paper-dim); }
 
-.fix, .audit, .section { scroll-margin-top: 5rem; }
-
 /* Scope + CTA sit at the bottom so they line up across a row. */
 .fix__scope {
   margin-top: auto;
@@ -327,6 +336,21 @@
 
 .hero__aside a { color: var(--paper-dim); }
 .hero__aside a:hover { color: var(--paper); }
+
+/* Trust row under the hero CTAs: turnaround, payment, platforms. */
+.trust {
+  list-style: none;
+  margin: 1.75rem 0 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--ink-3);
+  display: grid;
+  gap: 0.5rem;
+  font-size: var(--step--1);
+  color: var(--paper);
+}
+
+.trust li { display: flex; align-items: flex-start; gap: 0.55rem; line-height: 1.4; }
+.trust__icon { flex: none; margin-top: 0.1rem; color: var(--jade); }
 
 /* ---------- Audits (secondary to the fixes) ---------- */
 .eyebrow--violet { color: var(--violet); }
@@ -433,6 +457,9 @@
 .section {
   padding-block: var(--section);
   border-top: 1px solid var(--ink-3);
+  /* html already reserves room for the sticky header (scroll-padding-top);
+     skip most of the section's top padding so the heading lands just under it. */
+  scroll-margin-top: calc(1.5rem - var(--section));
 }
 
 .section__head {
@@ -461,7 +488,6 @@
   padding: 0;
   display: grid;
   gap: 1.25rem;
-  counter-reset: none;
 }
 
 @media (min-width: 48rem) {
@@ -494,6 +520,89 @@
 
 .also strong { color: var(--paper); font-weight: 600; }
 
+/* ---------- Meet Jade ---------- */
+.about__inner {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+}
+
+@media (min-width: 48rem) {
+  .about__inner { grid-template-columns: auto minmax(0, 44rem); justify-content: start; gap: 2.5rem; align-items: start; }
+}
+
+.about__fox {
+  display: block;
+  width: 128px;
+  height: 128px;
+  padding: 0.75rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(167 150 255 / 0.22), rgb(79 209 161 / 0.08) 70%, transparent);
+  border: 1px solid var(--ink-3);
+  box-sizing: content-box;
+}
+
+.about__body h2 { margin-top: 0.75rem; }
+
+.about__text {
+  margin-top: 1rem;
+  font-size: var(--step-1);
+  line-height: 1.55;
+  color: var(--paper-dim);
+}
+
+.about__text--lead { color: var(--paper); }
+
+/* ---------- FAQ ---------- */
+.faq__inner { display: grid; gap: 2rem; }
+
+@media (min-width: 60rem) {
+  .faq__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 4rem; align-items: start; }
+}
+
+.faq__list { border-top: 1px solid var(--ink-3); }
+
+.faq__item { border-bottom: 1px solid var(--ink-3); }
+
+.faq__q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  font-weight: 700;
+  font-size: var(--step-0);
+  line-height: 1.35;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq__q::-webkit-details-marker { display: none; }
+
+/* Plus that turns into a minus when open. */
+.faq__q::after {
+  content: "+";
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--jade-deep);
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  color: var(--jade);
+}
+
+.faq__item[open] .faq__q::after { content: "−"; }
+.faq__q:hover { color: var(--jade); }
+
+.faq__a {
+  padding: 0 2.75rem 1.25rem 0;
+  max-width: 44rem;
+  color: var(--paper-dim);
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   border-top: 1px solid var(--ink-3);
@@ -503,10 +612,32 @@
 }
 
 .site-footer__inner {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.footer-nav a {
+  padding-block: 0.4rem; /* comfortable tap target */
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-nav a:hover { color: var(--jade); text-decoration: underline; }
+
+.site-footer__meta {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ink-3);
 }
 
 .site-footer .brand__name { color: var(--paper); }

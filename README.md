@@ -9,14 +9,19 @@ Deploys: Cloudflare Pages project `jadefixes-pages` rebuilds on every push to `m
 index.html          the page
 css/tokens.css      colors, type scale, spacing
 css/base.css        reset, type, buttons, focus, skip link
-css/sections.css    header, hero + illustration, "Pick a fix" strip, fix packages, audits, how it works, footer
+css/sections.css    header, hero + illustration + trust row, "Pick a fix" strip, fix packages, audits, how it works, Meet Jade, FAQ, footer
 css/mockups.css     compact before/after crops (illustrative demo)
 css/form.css        inquiry section and form states
+css/page.css        the small standalone pages (404.html, thanks.html)
 js/inquiry.js       form: service preselect, validation, sending/success/error, duplicate-submit guard
 favicon*.png/.ico   favicons (16/32 PNG, multi-size ICO), apple-touch-icon.png, android-chrome-*.png
 site.webmanifest    app name/icons for "Add to home screen" (maskable icon has full-bleed jade)
 img/                header icon (jade-icon.png), hero illustration (jade-hero-700/1200.webp), fox accent, social share image
-robots.txt          allows all crawlers
+robots.txt          allows all crawlers, points to the sitemap
+sitemap.xml         the one URL, for search engines
+thanks.html         thank-you page after the form posts without JavaScript (served at /thanks, noindex)
+404.html            "page not found" page (Cloudflare Pages serves it, with a real 404, for any missing URL)
+_headers            Cloudflare Pages response headers: security headers + Content-Security-Policy
 ```
 
 ## Run locally
@@ -44,7 +49,8 @@ $59 audits (after the fixes and the before/after demo):
 - `https://jadefixes.com/#broken-link-audit`: Broken Link Audit
 - `https://jadefixes.com/#mobile-contact-audit`: Mobile & Contact Audit
 
-`#audits` jumps to the audit section, `#fixes` to the fix section, `#inquiry` to the form. The old `#offer` link still works (it lands on the section heading).
+`#audits` jumps to the audit section, `#fixes` to the fix section, `#about` to Meet Jade, `#faq` to the FAQ,
+`#inquiry` to the form. The old `#offer` link still works (it lands on the section heading).
 
 ## Inquiry form (Web3Forms)
 
@@ -63,14 +69,32 @@ changing the selected service. The `data-service` value must match an `<option v
 
 With JavaScript: inline accessible validation, "Sending…" state, one request at a time, success message
 (form clears), error message (everything typed is kept). Without JavaScript: native browser validation,
-and the form posts straight to Web3Forms, which shows its own confirmation page.
+and the form posts straight to Web3Forms, which then sends the visitor to our own `/thanks` page (the hidden
+`redirect` field). Web3Forms' free plan only allows a redirect to the same domain, and the value must be an
+absolute `https://` URL. `js/inquiry.js` removes `redirect` before sending, since it shows its own success message.
 
-Direct email stays available beside the form: `jade@jadefixes.com`.
+Direct email stays available beside the form and in the footer: `jade@jadefixes.com`. Those links are
+wrapped in `<!--email_off-->` so Cloudflare's Email Obfuscation leaves them alone (otherwise it swaps them
+for "[email protected]" and a decoder script, which breaks the link without JavaScript).
+
+If you add a third-party script, font, or form endpoint, add its host to the CSP in `_headers`, or the
+browser will block it.
+
+## Selling points that appear in several places
+
+If one of these changes, update every spot:
+
+- **Turnaround, "fixed within 1 business day":** hero trust row, "Pick a fix" note, How it works step 3, thanks.html.
+- **Payment, "up front by PayPal or card":** hero trust row, How it works step 2, thanks.html, `paymentAccepted` in the JSON-LD.
+- **Platforms, "WordPress, Squarespace, Wix, Shopify, and more":** hero trust row, How it works paragraph.
 
 ## Indexing and social previews
 
 The page is set up to be indexed: there's no robots meta tag, and `robots.txt` allows everything.
 Canonical and `og:url` point to `https://jadefixes.com/`.
+
+Structured data: a JSON-LD block in `<head>` describes the business and lists every fix and audit
+with its price. **If a price or package name changes, update it there too.**
 
 Share image: `img/og-jadefixes.jpg` (1200×630, cropped from the supplied scene art), referenced by
 absolute URL `https://jadefixes.com/img/og-jadefixes.jpg`. It only resolves once the site is live there.

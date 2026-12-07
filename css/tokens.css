@@ -1,5 +1,7 @@
 /* Design tokens: color, type, spacing. Change the look here. */
 :root {
+  color-scheme: dark; /* native controls, autofill, and scrollbars match the dark page */
+
   /* Color */
   --ink: #0e100f;          /* page background */
   --ink-2: #161a18;        /* raised surface */
@@ -22,7 +24,6 @@
   --step-1: 1.25rem;
   --step-2: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
   --step-3: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);
-  --step-price: clamp(4rem, 3rem + 5vw, 6rem);
 
   /* Space */
   --gutter: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);

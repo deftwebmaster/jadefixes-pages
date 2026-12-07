@@ -13,6 +13,7 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
 }
 
 body {
@@ -64,14 +65,17 @@ a:hover { text-decoration-thickness: 2px; }
   font-size: var(--step-0);
   text-decoration: none;
   line-height: 1.2;
+  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
+
+.btn:active { transform: translateY(1px); }
 
 .btn--primary {
   background: var(--jade);
   color: var(--jade-ink);
 }
 
-.btn--primary:hover { background: #6fe0b6; }
+.btn--primary:hover { background: #6fe0b6; box-shadow: 0 6px 20px -6px rgb(79 209 161 / 0.55); }
 
 /* Secondary button: outlined, for the audits so they don't compete with the fixes. */
 .btn--quiet {

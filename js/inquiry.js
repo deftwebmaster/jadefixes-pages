@@ -44,14 +44,14 @@
     {
       field: form.elements.email,
       test: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
-      empty: "Enter your email so we can reply.",
+      empty: "Enter your email so I can reply.",
       invalid: "Check your email address. It should look like you@yourbusiness.com.",
     },
     {
       field: form.elements.message,
       test: (v) => v.length >= 3,
-      empty: "Tell us briefly what’s wrong.",
-      invalid: "Tell us a little more about what’s wrong.",
+      empty: "Tell me briefly what’s wrong.",
+      invalid: "Tell me a little more about what’s wrong.",
     },
   ];
 
@@ -139,6 +139,7 @@
     data.set("website", normalizeWebsite(data.get("website")));
     data.set("service", service);
     data.set("subject", "JadeFixes inquiry: " + service);
+    data.delete("redirect"); // the no-JS thank-you redirect; here we show our own success message
 
     setPending(true);
     setStatus("sending", [el("p", "Sending your inquiry…")]);
@@ -163,7 +164,7 @@
         attempted = false;
         setStatus("success", [
           el("p", "Thanks, your inquiry is in.", { class: "inq__status-title" }),
-          el("p", "We’ll reply to " + reply + " with the scope and price before anything happens."),
+          el("p", "I’ll reply to " + reply + " with the scope and price before anything happens."),
         ]);
         statusEl.focus();
       } else {

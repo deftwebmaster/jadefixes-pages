@@ -1,0 +1,10 @@
+# Cloudflare Pages response headers. https://developers.cloudflare.com/pages/configuration/headers/
+# CSP notes: the form posts to api.web3forms.com via fetch (connect-src). Cloudflare's own scripts
+# (/cdn-cgi/, Web Analytics beacon) are allowed. No inline <style> or style="" anywhere: keep it that way.
+# form-action is left out on purpose: without JS, Web3Forms redirects to its own thank-you page.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://api.web3forms.com https://cloudflareinsights.com; img-src 'self' data:; style-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
